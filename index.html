@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valorant | Landing Page Proyecto</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ESTILOS GENERALES Y VARIABLES --- */
+        :root {
+            --color-principal: #ff4655; /* Rojo oficial de Valorant [cite: 21] */
+            --color-oscuro: #0f1923;    /* Azul oscuro/negro oficial [cite: 21] */
+            --color-claro: #ece8e1;
+            --transicion: all 0.3s ease; /* Para efectos :hover [cite: 22] */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--color-claro);
+            color: var(--color-oscuro);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /*  Clase container con max-width y margin: auto */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ---  HEADER Y NAVEGACIÓN (FLEXBOX) --- */
+        #main-header {
+            background-color: var(--color-oscuro);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /*  Uso de Flexbox y justify-content: space-between */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            color: var(--color-principal);
+            letter-spacing: 2px;
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 25px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: var(--transicion); /* [cite: 22] */
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-principal);
+        }
+
+        /* ---  SECCIÓN HERO --- */
+        #hero {
+            height: 85vh;
+            /* Imagen de fondo con linear-gradient para lectura del título  */
+            background: linear-gradient(rgba(15, 25, 35, 0.8), rgba(15, 25, 35, 0.4)), 
+                        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1920');
+            background-size: cover; /*  */
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* [cite: 16] Botón con clase .btn y transición [cite: 22] */
+        .btn {
+            display: inline-block;
+            background-color: var(--color-principal);
+            color: white;
+            padding: 15px 45px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transicion);
+            border: 1px solid transparent;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            border-color: var(--color-principal);
+            transform: translateY(-3px);
+        }
+
+        /* --- [cite: 17] REJILLA DE CONTENIDO (GRID) --- */
+        #features {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        /*  Uso de display: grid y repeat(3, 1fr) */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        /*  Estilización de cada elemento del menú */
+        .menu-item {
+            text-align: center;
+            background: #f4f4f4;
+            padding-bottom: 20px;
+            transition: var(--transicion);
+        }
+
+        .menu-item:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 250px; /*  Altura fija */
+            object-fit: cover; /*  Para que la imagen no se deforme */
+        }
+
+        .menu-item h3 {
+            margin: 20px 0 10px;
+            color: var(--color-oscuro);
+        }
+
+        .menu-item p {
+            padding: 0 15px;
+            font-size: 0.9rem;
+        }
+
+        /* ---  FOOTER --- */
+        footer {
+            background-color: var(--color-oscuro);
+            color: #888;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 2px solid var(--color-principal);
+        }
+
+        footer p {
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="container navbar">
+            <div class="logo">
+                <h1>VALORANT</h1>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#features">Agentes</a></li>
+                    <li><a href="#main-footer">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="container hero-content">
+                <h1>SOMOS VALORANT</h1> <p>Un shooter táctico de 5 contra 5 basado en personajes donde la precisión se encuentra con habilidades únicas.</p>
+                <a href="#" class="btn">JUEGA AHORA</a> </div>
+        </section>
+
+        <section id="features">
+            <div class="container">
+                <div class="grid-container">
+                    <article class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1624138784614-87fd1b6528f8?q=80&w=500" alt="Agentes">
+                        <h3>AGENTES</h3>
+                        <p>Domina el campo de batalla con habilidades diseñadas para superar a tus rivales.</p>
+                    </article>
+                    
+                    <article class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=500" alt="Mapas">
+                        <h3>MAPAS</h3>
+                        <p>Desde monasterios hasta ciudades tecnológicas, cada mapa exige una estrategia distinta.</p>
+                    </article>
+
+                    <article class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1614027164847-1b2809eb189d?q=80&w=500" alt="Arsenal">
+                        <h3>ARSENAL</h3>
+                        <p>Elige tu arma ideal y demuestra que tu puntería es la mejor del mundo.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <div class="container">
+            <p>&copy; 2026 PROYECTO ACADÉMICO - DISEÑO INTERACTIVO. JAIRO PATO.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
